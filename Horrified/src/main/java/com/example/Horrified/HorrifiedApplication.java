@@ -16,8 +16,10 @@ public class HorrifiedApplication {
         Sudoku sudoku = new Sudoku("C:\\Users\\skmru\\Documents\\Sudoku\\sudoku1.txt");
         sudoku.leerArchivo();
         sudoku.imprimirSudoku();
-        sudoku.imprimirCasillasVacias();
-        sudoku.imprimirNumerosFaltantesFila();
+        //sudoku.imprimirCasillasVacias();
+        //sudoku.imprimirNumerosFaltantesFila();
+        sudoku.rellenarDatos();
+        sudoku.imprimirSudoku();
 	}
 
 }

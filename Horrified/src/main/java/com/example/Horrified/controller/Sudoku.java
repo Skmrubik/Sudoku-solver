@@ -4,6 +4,7 @@ import java.io.BufferedReader;
 import java.io.FileReader;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
 
 public class Sudoku {
 
@@ -32,7 +33,6 @@ public class Sudoku {
                     } else {
                         casillasVacias[fila][i]=false;
                         int numero = Character.getNumericValue(casilla);
-                        System.out.println("numero: "+numero);
                         numerosFaltantesFila[numero]= false;
                     }
                 }
@@ -81,6 +81,22 @@ public class Sudoku {
             }
             System.out.println("}");
             numFila++;
+        }
+    }
+
+    public void rellenarDatos(){
+        for(int i=0; i<9; i++){
+            List<Integer> filaAux = new ArrayList<>(numerosFaltantesFilas.get(i));
+            for(int j=0; j<9;j++){
+                if (casillasVacias[i][j]){
+                    Random rand = new Random();
+                    int tam = filaAux.size();
+                    int num = rand.nextInt(tam);
+                    int valorAPoner = filaAux.get(num);
+                    sudoku[i][j]= (char) (valorAPoner+'0');
+                    filaAux.remove(num);
+                }
+            }
         }
     }
 }
