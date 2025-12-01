@@ -8,16 +8,85 @@ import java.util.Random;
 
 public class Sudoku {
 
-    public char sudoku[][] = new char[9][9];
+    public Casilla sudoku[][] = new Casilla[9][9];
     public String archivo;
-    public boolean casillasVacias[][] = new boolean[9][9];
-    List<List<Integer>> numerosFaltantesFilas;
-    List<List<Integer>> posicionesVaciasFilas;
+    //public boolean casillasVacias[][] = new boolean[9][9];
+    List<Short> casillasVacias = new ArrayList<>();
+    public char auxiliar[][] = new char[9][9];
+    public char auxiliar2[][] = new char[9][9];
+    public boolean cargadoAuxiliar;
 
     public Sudoku(String archivo){
         this.archivo = archivo;
-        numerosFaltantesFilas = new ArrayList<>();
-        posicionesVaciasFilas = new ArrayList<>();
+        this.cargadoAuxiliar= false;
+    }
+
+    public char[][] getAuxiliar() {
+        return auxiliar;
+    }
+
+    public Sudoku(char auxiliarSudoku[][]){
+        short contador = 0;
+        for (int i=0; i<9; i++){
+            for (int j=0; j<9; j++){
+                char valor = auxiliarSudoku[i][j];
+                if(valor == ' '){
+                    Casilla casilla = new Casilla();
+                    sudoku[i][j] = casilla;
+                    casillasVacias.add(contador);
+                } else {
+                    Casilla casilla = new Casilla();
+                    casilla.setFijo(true);
+                    casilla.setValor(valor);
+                    sudoku[i][j] = casilla;
+                }
+                contador++;
+            }
+        }
+    }
+    public void cargarAuxiliar(Sudoku sudoku){
+        for (int i=0; i<9; i++){
+            for (int j=0; j<9; j++){
+                auxiliar[i][j]=sudoku.getSudoku()[i][j].getValor();
+            }
+        }
+    }
+    public void cargarAuxiliar2(Sudoku sudoku){
+        for (int i=0; i<9; i++){
+            for (int j=0; j<9; j++){
+                auxiliar2[i][j]=sudoku.getSudoku()[i][j].getValor();
+            }
+        }
+    }
+
+    public void compararAuxiliares(){
+        for (int i=0; i<9; i++){
+            for (int j=0; j<9; j++){
+                if(auxiliar[i][j]!=auxiliar2[i][j]){
+                    auxiliar[i][j]=' ';
+                }
+            }
+        }
+    }
+
+    public void imprimirAuxiliar(){
+        for (int i=0; i<9; i++){
+            for (int j=0; j<9; j++){
+                System.out.print(auxiliar[i][j]+" ");
+            }
+            System.out.println("");
+        }
+    }
+    public void copiarSudoku(Casilla sudokuCopia[][]){
+        for(int i=0; i<9; i++){
+            for(int j=0; j<9; j++){
+                sudoku[i][j]= sudokuCopia[i][j];
+            }
+        }
+    }
+
+    public Casilla[][] getSudoku() {
+        return sudoku;
     }
 
     public void leerArchivo(){
@@ -25,29 +94,22 @@ public class Sudoku {
             BufferedReader bReader = new BufferedReader(new FileReader(archivo));
             String linea;
             int fila = 0;
+            short contador = 0;
             while ((linea = bReader.readLine()) != null){
-                boolean[] numerosFaltantesFila = new boolean[] {false,true,true,true,true,true,true,true,true,true};
-                List<Integer> posicionesVaciasFila = new ArrayList<>();
                 for (int i=0; i<9; i++){
-                    char casilla = linea.charAt(i);
-                    sudoku[fila][i]= casilla;
-                    if(casilla == ' '){
-                        casillasVacias[fila][i]=true;
-                        posicionesVaciasFila.add(i);
+                    char valor = linea.charAt(i);
+                    if(valor == ' '){
+                        Casilla casilla = new Casilla();
+                        sudoku[fila][i] = casilla;
+                        casillasVacias.add(contador);
                     } else {
-                        casillasVacias[fila][i]=false;
-                        int numero = Character.getNumericValue(casilla);
-                        numerosFaltantesFila[numero]= false;
+                        Casilla casilla = new Casilla();
+                        casilla.setFijo(true);
+                        casilla.setValor(valor);
+                        sudoku[fila][i] = casilla;
                     }
+                    contador++;
                 }
-                List<Integer> numerosFila = new ArrayList<>();
-                for (int i=0; i<10; i++){
-                    if (numerosFaltantesFila[i]){
-                        numerosFila.add(i);
-                    }
-                }
-                posicionesVaciasFilas.add(posicionesVaciasFila);
-                numerosFaltantesFilas.add(numerosFila);
                 fila++;
             }
         } catch (Exception e){
@@ -58,82 +120,287 @@ public class Sudoku {
     public void imprimirSudoku(){
         for (int i=0; i<9; i++){
             for (int j=0; j<9; j++){
-                System.out.print(sudoku[i][j]+" ");
+                System.out.print(sudoku[i][j].getValor()+" ");
             }
             System.out.println("");
         }
     }
 
-    public void imprimirCasillasVacias(){
+    public List<Short> getCasillasVacias() {
+        return casillasVacias;
+    }
+
+    public void setPosiblesValores(){
         for (int i=0; i<9; i++){
             for (int j=0; j<9; j++){
-                if (casillasVacias[i][j]){
-                    System.out.print("1 ");
-                } else {
-                    System.out.print("0 ");
+                if (!sudoku[i][j].isFijo()){
+                    //Cuadrante
+                    List<Integer> inicioCoordenadas = localizarCuadrante(i,j);
+                    int x = inicioCoordenadas.get(0);
+                    int y = inicioCoordenadas.get(1);
+                    for (int k=x; k<x+3; k++){
+                        for (int l=y; l<y+3; l++){
+                            if (sudoku[k][l].isFijo()){
+                                int valor = sudoku[k][l].getValor() - '0';
+                                sudoku[i][j].posibleAFalse(valor);
+                            }
+                        }
+                    }
+                    //Fila
+                    for (int k=0; k<9; k++){
+                        if (sudoku[i][k].isFijo()){
+                            int valor = sudoku[i][k].getValor() - '0';
+                            sudoku[i][j].posibleAFalse(valor);
+                        }
+                    }
+                    //Columna
+                    for (int k=0; k<9; k++){
+                        if (sudoku[k][j].isFijo()){
+                            int valor = sudoku[k][j].getValor() - '0';
+                            sudoku[i][j].posibleAFalse(valor);
+                        }
+                    }
                 }
             }
-            System.out.println("");
         }
     }
 
-    public void imprimirPosicionesVaciasFilas(){
-        int numFila = 1;
-        for(List<Integer> fila: posicionesVaciasFilas){
-            System.out.print(numFila+": {");
-            for(Integer character: fila){
-                System.out.print(character.toString()+" ");
-            }
-            System.out.println("}");
-            numFila++;
-        }
-    }
-
-    public void imprimirNumerosFaltantesFila(){
-        int numFila = 1;
-        for(List<Integer> fila: numerosFaltantesFilas){
-            System.out.print(numFila+": {");
-            for(Integer character: fila){
-                System.out.print(character.toString()+" ");
-            }
-            System.out.println("}");
-            numFila++;
-        }
-    }
-
-    public void rellenarDatos(){
+    public void imprimirPosiblesValores(int fila){
         for(int i=0; i<9; i++){
-            List<Integer> filaAux = new ArrayList<>(numerosFaltantesFilas.get(i));
-            for(int j=0; j<9;j++){
-                if (casillasVacias[i][j]){
-                    Random rand = new Random();
-                    int tam = filaAux.size();
-                    int num = rand.nextInt(tam);
-                    int valorAPoner = filaAux.get(num);
-                    sudoku[i][j]= (char) (valorAPoner+'0');
-                    filaAux.remove(num);
+            if (!sudoku[fila][i].isFijo()){
+                System.out.print(i+" -> ");
+                for (int j=0; j<sudoku[fila][i].getPosiblesValores().size(); j++){
+                    System.out.print(sudoku[fila][i].getPosiblesValores().get(j)+" ");
+                }
+                System.out.println("");
+            }
+        }
+    }
+
+    public List<Integer> localizarCuadrante(int i, int j){
+        List<Integer> inicioCoordenadas = new ArrayList<>();
+        if (i<3) inicioCoordenadas.add(0);
+        else if (i<6) inicioCoordenadas.add(3);
+        else inicioCoordenadas.add(6);
+        if (j<3) inicioCoordenadas.add(0);
+        else if (j<6) inicioCoordenadas.add(3);
+        else inicioCoordenadas.add(6);
+        return inicioCoordenadas;
+    }
+
+    public void rellenarSudoku(){
+        for (int i=0; i<9;i++){
+            for(int j=0; j<9; j++){
+                if (!sudoku[i][j].isFijo()){
+                   List<Character> posibles = sudoku[i][j].getPosiblesValores();
+                   Random r = new Random();
+                   if (posibles.size()>1){
+                       int posicionPosible = r.nextInt(posibles.size());
+                       sudoku[i][j].setValor(posibles.get(posicionPosible));
+                   } else {
+                       sudoku[i][j].setValor(posibles.get(0));
+                   }
+
                 }
             }
         }
     }
 
-    public void intercambiarCasillasAleatorias(){
-        Random rand = new Random();
-        int fila = rand.nextInt(9);
-        List<Integer> posicionesVaciasFila = posicionesVaciasFilas.get(fila);
-        int tam = posicionesVaciasFila.size();
-        int primeraPos = rand.nextInt(tam);
-        int segundaPos = primeraPos;
-        while (primeraPos == segundaPos) {
-            segundaPos = rand.nextInt(tam);
+    public void cambiarValorCasilla(){
+        int fallosAnterior = fallosTotales();
+        Random r = new Random();
+        int posicion = r.nextInt(casillasVacias.size());
+        int casillaVacia = casillasVacias.get(posicion);
+        int x = casillaVacia/9;
+        int y = casillaVacia%9;
+        char valor = sudoku[x][y].getValor();
+        char nuevoValor = valor;
+        if (sudoku[x][y].getPosiblesValores().size()>1){
+            while(nuevoValor == valor){
+                Casilla cas = sudoku[x][y];
+                List<Character> posibles = cas.getPosiblesValores();
+                int pos = r.nextInt(posibles.size());
+                nuevoValor = posibles.get(pos);
+            }
+            sudoku[x][y].setValor(nuevoValor);
+            if (fallosTotales()>=fallosAnterior){
+                sudoku[x][y].setValor(valor);
+            }
         }
-        intercambioCasillas(fila, primeraPos, segundaPos);
     }
 
-    public void intercambioCasillas(int fila, int primeraPos, int segundaPos){
-        System.out.println(fila + " " + primeraPos + " " +segundaPos);
-        char aux = sudoku[fila][primeraPos];
-        sudoku[fila][primeraPos] = sudoku[fila][segundaPos];
-        sudoku[fila][segundaPos] = aux;
+    public int primerCuadrante() {
+        return fallosArrayProcesado(0,0);
     }
+
+    public int segundoCuadrante() {
+        return fallosArrayProcesado(0,3);
+    }
+
+    public int tercerCuadrante() {
+        return fallosArrayProcesado(0,6);
+    }
+
+    public int cuartoCuadrante() {
+        return fallosArrayProcesado(3,0);
+    }
+
+    public int quintoCuadrante() {
+        return fallosArrayProcesado(3,3);
+    }
+
+    public int sextoCuadrante() {
+        return fallosArrayProcesado(3,6);
+    }
+
+    public int septimoCuadrante() {
+        return fallosArrayProcesado(6,0);
+    }
+
+    public int octavoCuadrante() {
+        return fallosArrayProcesado(6,3);
+    }
+
+    public int novenoCuadrante() {
+        return fallosArrayProcesado(6,6);
+    }
+
+    public int fallosArrayProcesado(int x, int y){
+        int[] numerosCuadrante = new int[] {0,0,0,0,0,0,0,0,0};
+        for (int i=x; i<x+3; i++){
+            for (int j=y; j<y+3; j++){
+                int numero = sudoku[i][j].getValor() - '0';
+                numerosCuadrante[numero-1]++;
+            }
+        }
+        int fallos = 0;
+        for (int i=0; i<9; i++){
+            if (numerosCuadrante[i]==2){
+                fallos++;
+            } else if (numerosCuadrante[i]==3){
+                fallos+=3;
+            } else if (numerosCuadrante[i]==4){
+                fallos+=6;
+            } else if (numerosCuadrante[i]==5){
+                fallos+=12;
+            } else if (numerosCuadrante[i]==6){
+                fallos+=24;
+            } else if (numerosCuadrante[i]==7){
+                fallos+=48;
+            } else if (numerosCuadrante[i]==8){
+                fallos+=96;
+            }
+        }
+        return fallos;
+    }
+
+    public int fallosArrayProcesadoColumnas(int col){
+        int[] numerosColumna = new int[] {0,0,0,0,0,0,0,0,0};
+        for (int j=0; j<9; j++){
+            int numero = sudoku[j][col].getValor() - '0';
+            numerosColumna[numero-1]++;
+        }
+        int fallos = 0;
+        for (int i=0; i<9; i++){
+            if (numerosColumna[i]==2){
+                fallos++;
+            } else if (numerosColumna[i]==3){
+                fallos+=3;
+            } else if (numerosColumna[i]==4){
+                fallos+=6;
+            } else if (numerosColumna[i]==5){
+                fallos+=12;
+            } else if (numerosColumna[i]==6){
+                fallos+=24;
+            } else if (numerosColumna[i]==7){
+                fallos+=48;
+            } else if (numerosColumna[i]==8){
+                fallos+=96;
+            }
+        }
+        return fallos;
+    }
+
+    public int fallosArrayProcesadoFilas(int fil){
+        int[] numerosFila = new int[] {0,0,0,0,0,0,0,0,0};
+        for (int j=0; j<9; j++){
+            int numero = sudoku[fil][j].getValor() - '0';
+            numerosFila[numero-1]++;
+        }
+        int fallos = 0;
+        for (int i=0; i<9; i++){
+            if (numerosFila[i]==2){
+                fallos++;
+            } else if (numerosFila[i]==3){
+                fallos+=3;
+            } else if (numerosFila[i]==4){
+                fallos+=6;
+            } else if (numerosFila[i]==5){
+                fallos+=12;
+            } else if (numerosFila[i]==6){
+                fallos+=24;
+            } else if (numerosFila[i]==7){
+                fallos+=48;
+            } else if (numerosFila[i]==8){
+                fallos+=96;
+            }
+        }
+        return fallos;
+    }
+    public int fallosColumnas(){
+        int fallos = 0;
+        for(int i=0; i<9; i++){
+            fallos+=fallosArrayProcesadoColumnas(i);
+        }
+        return fallos;
+    }
+
+    public int fallosFilas(){
+        int fallos = 0;
+        for(int i=0; i<9; i++){
+            fallos+=fallosArrayProcesadoFilas(i);
+        }
+        return fallos;
+    }
+
+    public boolean isCargadoAuxiliar() {
+        return cargadoAuxiliar;
+    }
+
+    public void setCargadoAuxiliar(boolean cargadoAuxiliar) {
+        this.cargadoAuxiliar = cargadoAuxiliar;
+    }
+
+    public int fallosCuadrantes(){
+        int fallos = 0;
+        fallos+=primerCuadrante();
+        fallos+=segundoCuadrante();
+        fallos+=tercerCuadrante();
+        fallos+=cuartoCuadrante();
+        fallos+=quintoCuadrante();
+        fallos+=sextoCuadrante();
+        fallos+=septimoCuadrante();
+        fallos+=octavoCuadrante();
+        fallos+=novenoCuadrante();
+        return fallos;
+    }
+
+    public int fallosTotales(){
+        return fallosColumnas() + fallosFilas() + fallosCuadrantes();
+    }
+
+    public String getArchivo() {
+        return archivo;
+    }
+
+    public void setArchivo(String archivo) {
+        this.archivo = archivo;
+    }
+
+    public void busquedaLocal() {
+        for (int i=0; i<5000; i++){
+            cambiarValorCasilla();
+        }
+    }
+
 }
