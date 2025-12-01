@@ -12,10 +12,12 @@ public class Sudoku {
     public String archivo;
     public boolean casillasVacias[][] = new boolean[9][9];
     List<List<Integer>> numerosFaltantesFilas;
+    List<List<Integer>> posicionesVaciasFilas;
 
     public Sudoku(String archivo){
         this.archivo = archivo;
         numerosFaltantesFilas = new ArrayList<>();
+        posicionesVaciasFilas = new ArrayList<>();
     }
 
     public void leerArchivo(){
@@ -25,11 +27,13 @@ public class Sudoku {
             int fila = 0;
             while ((linea = bReader.readLine()) != null){
                 boolean[] numerosFaltantesFila = new boolean[] {false,true,true,true,true,true,true,true,true,true};
+                List<Integer> posicionesVaciasFila = new ArrayList<>();
                 for (int i=0; i<9; i++){
                     char casilla = linea.charAt(i);
                     sudoku[fila][i]= casilla;
                     if(casilla == ' '){
                         casillasVacias[fila][i]=true;
+                        posicionesVaciasFila.add(i);
                     } else {
                         casillasVacias[fila][i]=false;
                         int numero = Character.getNumericValue(casilla);
@@ -42,6 +46,7 @@ public class Sudoku {
                         numerosFila.add(i);
                     }
                 }
+                posicionesVaciasFilas.add(posicionesVaciasFila);
                 numerosFaltantesFilas.add(numerosFila);
                 fila++;
             }
@@ -72,6 +77,18 @@ public class Sudoku {
         }
     }
 
+    public void imprimirPosicionesVaciasFilas(){
+        int numFila = 1;
+        for(List<Integer> fila: posicionesVaciasFilas){
+            System.out.print(numFila+": {");
+            for(Integer character: fila){
+                System.out.print(character.toString()+" ");
+            }
+            System.out.println("}");
+            numFila++;
+        }
+    }
+
     public void imprimirNumerosFaltantesFila(){
         int numFila = 1;
         for(List<Integer> fila: numerosFaltantesFilas){
@@ -98,5 +115,25 @@ public class Sudoku {
                 }
             }
         }
+    }
+
+    public void intercambiarCasillasAleatorias(){
+        Random rand = new Random();
+        int fila = rand.nextInt(9);
+        List<Integer> posicionesVaciasFila = posicionesVaciasFilas.get(fila);
+        int tam = posicionesVaciasFila.size();
+        int primeraPos = rand.nextInt(tam);
+        int segundaPos = primeraPos;
+        while (primeraPos == segundaPos) {
+            segundaPos = rand.nextInt(tam);
+        }
+        intercambioCasillas(fila, primeraPos, segundaPos);
+    }
+
+    public void intercambioCasillas(int fila, int primeraPos, int segundaPos){
+        System.out.println(fila + " " + primeraPos + " " +segundaPos);
+        char aux = sudoku[fila][primeraPos];
+        sudoku[fila][primeraPos] = sudoku[fila][segundaPos];
+        sudoku[fila][segundaPos] = aux;
     }
 }

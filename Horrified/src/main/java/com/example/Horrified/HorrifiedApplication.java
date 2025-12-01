@@ -19,6 +19,9 @@ public class HorrifiedApplication {
         //sudoku.imprimirCasillasVacias();
         //sudoku.imprimirNumerosFaltantesFila();
         sudoku.rellenarDatos();
+       //sudoku.imprimirPosicionesVaciasFilas();
+        sudoku.imprimirSudoku();
+        sudoku.intercambiarCasillasAleatorias();
         sudoku.imprimirSudoku();
 	}
 
