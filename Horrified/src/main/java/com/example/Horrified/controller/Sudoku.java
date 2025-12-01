@@ -120,7 +120,15 @@ public class Sudoku {
     public void imprimirSudoku(){
         for (int i=0; i<9; i++){
             for (int j=0; j<9; j++){
-                System.out.print(sudoku[i][j].getValor()+" ");
+
+                System.out.print(" "+sudoku[i][j].getValor()+" ");
+                if((j+1)%3==0) {
+                    System.out.print("|");
+                }
+            }
+            if((i+1)%3==0){
+                System.out.println("");
+                System.out.print("------------------------------");
             }
             System.out.println("");
         }
@@ -276,19 +284,19 @@ public class Sudoku {
         int fallos = 0;
         for (int i=0; i<9; i++){
             if (numerosCuadrante[i]==2){
-                fallos++;
-            } else if (numerosCuadrante[i]==3){
                 fallos+=3;
-            } else if (numerosCuadrante[i]==4){
+            } else if (numerosCuadrante[i]==3){
                 fallos+=6;
-            } else if (numerosCuadrante[i]==5){
+            } else if (numerosCuadrante[i]==4){
                 fallos+=12;
-            } else if (numerosCuadrante[i]==6){
+            } else if (numerosCuadrante[i]==5){
                 fallos+=24;
-            } else if (numerosCuadrante[i]==7){
+            } else if (numerosCuadrante[i]==6){
                 fallos+=48;
-            } else if (numerosCuadrante[i]==8){
+            } else if (numerosCuadrante[i]==7){
                 fallos+=96;
+            } else if (numerosCuadrante[i]==8){
+                fallos+=188;
             }
         }
         return fallos;
@@ -303,19 +311,19 @@ public class Sudoku {
         int fallos = 0;
         for (int i=0; i<9; i++){
             if (numerosColumna[i]==2){
-                fallos++;
-            } else if (numerosColumna[i]==3){
                 fallos+=3;
-            } else if (numerosColumna[i]==4){
+            } else if (numerosColumna[i]==3){
                 fallos+=6;
-            } else if (numerosColumna[i]==5){
+            } else if (numerosColumna[i]==4){
                 fallos+=12;
-            } else if (numerosColumna[i]==6){
+            } else if (numerosColumna[i]==5){
                 fallos+=24;
-            } else if (numerosColumna[i]==7){
+            } else if (numerosColumna[i]==6){
                 fallos+=48;
-            } else if (numerosColumna[i]==8){
+            } else if (numerosColumna[i]==7){
                 fallos+=96;
+            } else if (numerosColumna[i]==8){
+                fallos+=188;
             }
         }
         return fallos;
@@ -330,19 +338,19 @@ public class Sudoku {
         int fallos = 0;
         for (int i=0; i<9; i++){
             if (numerosFila[i]==2){
-                fallos++;
-            } else if (numerosFila[i]==3){
                 fallos+=3;
-            } else if (numerosFila[i]==4){
+            } else if (numerosFila[i]==3){
                 fallos+=6;
-            } else if (numerosFila[i]==5){
+            } else if (numerosFila[i]==4){
                 fallos+=12;
-            } else if (numerosFila[i]==6){
+            } else if (numerosFila[i]==5){
                 fallos+=24;
-            } else if (numerosFila[i]==7){
+            } else if (numerosFila[i]==6){
                 fallos+=48;
-            } else if (numerosFila[i]==8){
+            } else if (numerosFila[i]==7){
                 fallos+=96;
+            } else if (numerosFila[i]==8){
+                fallos+=188;
             }
         }
         return fallos;
@@ -398,7 +406,7 @@ public class Sudoku {
     }
 
     public void busquedaLocal() {
-        for (int i=0; i<5000; i++){
+        for (int i=0; i<10000; i++){
             cambiarValorCasilla();
         }
     }

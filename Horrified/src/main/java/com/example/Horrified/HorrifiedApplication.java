@@ -11,18 +11,22 @@ import java.io.FileReader;
 public class HorrifiedApplication {
 
 	public static void main(String[] args) {
-        int iteracionesBL = 700;
+        int iteracionesBL = 1000;
+        int minimo = 1000;
+        int numeroReplicas = 5;
         SpringApplication.run(HorrifiedApplication.class, args);
         Sudoku sudoku = new Sudoku("C:\\Users\\skmru\\Documents\\Sudoku\\sudoku1.txt");
         Sudoku sudokuSol = new Sudoku("C:\\Users\\skmru\\Documents\\Sudoku\\sudoku1.txt");
-        for (int j=0; j<5; j++) {
-            sudoku.leerArchivo();
+        sudoku.leerArchivo();
+        sudoku.imprimirSudoku();
+        for (int j=0; j<numeroReplicas; j++) {
+
             sudoku.setPosiblesValores();
-            int minimoFallos = 200;
+            int minimoFallos = minimo;
             for (int i = 0; i < iteracionesBL; i++) {
-                if ((i % 100) == 0) {
+               /*if ((i % 100) == 0) {
                     System.out.println(i);
-                }
+                }*/
                 sudoku.rellenarSudoku();
                 sudoku.busquedaLocal();
                 if (minimoFallos > sudoku.fallosTotales()) {
@@ -43,13 +47,11 @@ public class HorrifiedApplication {
         System.out.println("resultado 1ª iteracion");
         sudoku.imprimirAuxiliar();
         Sudoku sudoku2v = new Sudoku(sudoku.getAuxiliar());
-        for (int j=0; j<5; j++) {
-            sudoku2v.setPosiblesValores();
-            int minimoFallos = iteracionesBL;
-            for (int i = 0; i < 700; i++) {
-                if ((i % 100) == 0) {
-                    //System.out.println(i);
-                }
+        sudoku2v.setPosiblesValores();
+        for (int j=0; j<numeroReplicas; j++) {
+
+            int minimoFallos = minimo;
+            for (int i = 0; i < iteracionesBL; i++) {
                 sudoku2v.rellenarSudoku();
                 sudoku2v.busquedaLocal();
                 if (minimoFallos > sudoku2v.fallosTotales()) {
@@ -71,13 +73,11 @@ public class HorrifiedApplication {
         sudoku2v.imprimirAuxiliar();
 
         Sudoku sudoku3v = new Sudoku(sudoku2v.getAuxiliar());
-        for (int j=0; j<5; j++) {
-            sudoku3v.setPosiblesValores();
-            int minimoFallos = 200;
+        sudoku3v.setPosiblesValores();
+        for (int j=0; j<numeroReplicas; j++) {
+
+            int minimoFallos = minimo;
             for (int i = 0; i < iteracionesBL; i++) {
-                if ((i % 100) == 0) {
-                    //System.out.println(i);
-                }
                 sudoku3v.rellenarSudoku();
                 sudoku3v.busquedaLocal();
                 if (minimoFallos > sudoku3v.fallosTotales()) {
@@ -99,13 +99,11 @@ public class HorrifiedApplication {
         sudoku3v.imprimirAuxiliar();
 
         Sudoku sudoku4v = new Sudoku(sudoku3v.getAuxiliar());
-        for (int j=0; j<5; j++) {
-            sudoku4v.setPosiblesValores();
-            int minimoFallos = 200;
+        sudoku4v.setPosiblesValores();
+        for (int j=0; j<numeroReplicas; j++) {
+
+            int minimoFallos = minimo;
             for (int i = 0; i < iteracionesBL; i++) {
-                if ((i % 100) == 0) {
-                    //System.out.println(i);
-                }
                 sudoku4v.rellenarSudoku();
                 sudoku4v.busquedaLocal();
                 if (minimoFallos > sudoku4v.fallosTotales()) {
@@ -127,13 +125,11 @@ public class HorrifiedApplication {
         sudoku4v.imprimirAuxiliar();
 
         Sudoku sudoku5v = new Sudoku(sudoku4v.getAuxiliar());
-        for (int j=0; j<5; j++) {
-            sudoku5v.setPosiblesValores();
-            int minimoFallos = 200;
+        sudoku5v.setPosiblesValores();
+        for (int j=0; j<numeroReplicas; j++) {
+
+            int minimoFallos = minimo;
             for (int i = 0; i < iteracionesBL; i++) {
-                if ((i % 100) == 0) {
-                    //System.out.println(i);
-                }
                 sudoku5v.rellenarSudoku();
                 sudoku5v.busquedaLocal();
                 if (minimoFallos > sudoku5v.fallosTotales()) {
@@ -155,13 +151,11 @@ public class HorrifiedApplication {
         sudoku5v.imprimirAuxiliar();
 
         Sudoku sudoku6v = new Sudoku(sudoku5v.getAuxiliar());
-        for (int j=0; j<5; j++) {
-            sudoku6v.setPosiblesValores();
-            int minimoFallos = 200;
+        sudoku6v.setPosiblesValores();
+        for (int j=0; j<numeroReplicas; j++) {
+
+            int minimoFallos = minimo;
             for (int i = 0; i < iteracionesBL; i++) {
-                if ((i % 100) == 0) {
-                    //System.out.println(i);
-                }
                 sudoku6v.rellenarSudoku();
                 sudoku6v.busquedaLocal();
                 if (minimoFallos > sudoku6v.fallosTotales()) {
@@ -183,13 +177,11 @@ public class HorrifiedApplication {
         sudoku6v.imprimirAuxiliar();
 
         Sudoku sudoku7v = new Sudoku(sudoku6v.getAuxiliar());
-        for (int j=0; j<5; j++) {
-            sudoku7v.setPosiblesValores();
-            int minimoFallos = 200;
+        sudoku7v.setPosiblesValores();
+        for (int j=0; j<numeroReplicas; j++) {
+
+            int minimoFallos = minimo;
             for (int i = 0; i < iteracionesBL; i++) {
-                if ((i % 100) == 0) {
-                    //System.out.println(i);
-                }
                 sudoku7v.rellenarSudoku();
                 sudoku7v.busquedaLocal();
                 if (minimoFallos > sudoku7v.fallosTotales()) {
@@ -211,13 +203,11 @@ public class HorrifiedApplication {
         sudoku7v.imprimirAuxiliar();
 
         Sudoku sudoku8v = new Sudoku(sudoku7v.getAuxiliar());
-        for (int j=0; j<5; j++) {
-            sudoku8v.setPosiblesValores();
-            int minimoFallos = 200;
+        sudoku8v.setPosiblesValores();
+        for (int j=0; j<numeroReplicas; j++) {
+
+            int minimoFallos = minimo;
             for (int i = 0; i < iteracionesBL; i++) {
-                if ((i % 100) == 0) {
-                    //System.out.println(i);
-                }
                 sudoku8v.rellenarSudoku();
                 sudoku8v.busquedaLocal();
                 if (minimoFallos > sudoku8v.fallosTotales()) {
@@ -239,13 +229,11 @@ public class HorrifiedApplication {
         sudoku8v.imprimirAuxiliar();
 
         Sudoku sudoku9v = new Sudoku(sudoku8v.getAuxiliar());
-        for (int j=0; j<5; j++) {
-            sudoku9v.setPosiblesValores();
-            int minimoFallos = 200;
+        sudoku9v.setPosiblesValores();
+        for (int j=0; j<numeroReplicas; j++) {
+
+            int minimoFallos = minimo;
             for (int i = 0; i < iteracionesBL; i++) {
-                if ((i % 100) == 0) {
-                    //System.out.println(i);
-                }
                 sudoku9v.rellenarSudoku();
                 sudoku9v.busquedaLocal();
                 if (minimoFallos > sudoku9v.fallosTotales()) {
@@ -265,6 +253,58 @@ public class HorrifiedApplication {
         }
         System.out.println("resultado 9ª iteracion");
         sudoku9v.imprimirAuxiliar();
+
+        Sudoku sudoku10v = new Sudoku(sudoku9v.getAuxiliar());
+        sudoku10v.setPosiblesValores();
+        for (int j=0; j<numeroReplicas; j++) {
+
+            int minimoFallos = minimo;
+            for (int i = 0; i < iteracionesBL; i++) {
+                sudoku10v.rellenarSudoku();
+                sudoku10v.busquedaLocal();
+                if (minimoFallos > sudoku10v.fallosTotales()) {
+                    minimoFallos = sudoku10v.fallosTotales();
+                    sudokuSol.copiarSudoku(sudoku8v.getSudoku());
+                }
+            }
+            //System.out.println("Fallos " + minimoFallos);
+            //sudokuSol.imprimirSudoku();
+            if (!sudoku10v.isCargadoAuxiliar()){
+                sudoku10v.cargarAuxiliar(sudokuSol);
+                sudoku10v.setCargadoAuxiliar(true);
+            } else {
+                sudoku10v.cargarAuxiliar2(sudokuSol);
+                sudoku10v.compararAuxiliares();
+            }
+        }
+        System.out.println("resultado 10ª iteracion");
+        sudoku10v.imprimirAuxiliar();
+
+        Sudoku sudoku11v = new Sudoku(sudoku10v.getAuxiliar());
+        sudoku11v.setPosiblesValores();
+        for (int j=0; j<numeroReplicas; j++) {
+
+            int minimoFallos = minimo;
+            for (int i = 0; i < iteracionesBL; i++) {
+                sudoku11v.rellenarSudoku();
+                sudoku11v.busquedaLocal();
+                if (minimoFallos > sudoku11v.fallosTotales()) {
+                    minimoFallos = sudoku11v.fallosTotales();
+                    sudokuSol.copiarSudoku(sudoku8v.getSudoku());
+                }
+            }
+            //System.out.println("Fallos " + minimoFallos);
+            //sudokuSol.imprimirSudoku();
+            if (!sudoku11v.isCargadoAuxiliar()){
+                sudoku11v.cargarAuxiliar(sudokuSol);
+                sudoku11v.setCargadoAuxiliar(true);
+            } else {
+                sudoku11v.cargarAuxiliar2(sudokuSol);
+                sudoku11v.compararAuxiliares();
+            }
+        }
+        System.out.println("resultado 11ª iteracion");
+        sudoku11v.imprimirAuxiliar();
 	}
 
 
