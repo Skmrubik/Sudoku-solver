@@ -13,7 +13,7 @@ public class HorrifiedApplication {
 	public static void main(String[] args) {
         int iteracionesBL = 2000;
         int minimo = 1000;
-        int numeroReplicas = 7;
+        int numeroReplicas = 13; //nivel medio 7 (30+- numeros iniciales), nivel dificil: 13
         SpringApplication.run(HorrifiedApplication.class, args);
         long inicio = System.currentTimeMillis();
         Sudoku sudoku = new Sudoku("C:\\Users\\skmru\\Documents\\Sudoku\\sudoku1.txt");
