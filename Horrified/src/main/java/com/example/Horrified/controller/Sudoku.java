@@ -360,7 +360,9 @@ public class Sudoku {
         int[] numerosFila = new int[] {0,0,0,0,0,0,0,0,0};
         for (int j=0; j<9; j++){
             int numero = sudoku[fil][j].getValor() - '0';
-            numerosFila[numero-1]++;
+            if (numero>0 && numero<10) {
+                numerosFila[numero - 1]++;
+            }
         }
         int fallos = 0;
         for (int i=0; i<9; i++){
