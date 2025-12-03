@@ -303,7 +303,9 @@ public class Sudoku {
         for (int i=x; i<x+3; i++){
             for (int j=y; j<y+3; j++){
                 int numero = sudoku[i][j].getValor() - '0';
-                numerosCuadrante[numero-1]++;
+                if (numero>0 && numero<10) {
+                    numerosCuadrante[numero - 1]++;
+                }
             }
         }
         int fallos = 0;
