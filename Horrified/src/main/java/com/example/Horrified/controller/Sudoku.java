@@ -331,7 +331,9 @@ public class Sudoku {
         int[] numerosColumna = new int[] {0,0,0,0,0,0,0,0,0};
         for (int j=0; j<9; j++){
             int numero = sudoku[j][col].getValor() - '0';
-            numerosColumna[numero-1]++;
+            if (numero>0 && numero<10){
+                numerosColumna[numero-1]++;
+            }
         }
         int fallos = 0;
         for (int i=0; i<9; i++){

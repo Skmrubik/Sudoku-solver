@@ -53,7 +53,7 @@ public class HorrifiedApplication {
 
         System.out.println("resultado 1ª iteracion");
         sudoku.imprimirAuxiliar();
-
+        boolean solucionEncontradaAntes = false;
         for(int k=0; k< 50; k++){
             sudoku = new Sudoku(sudoku.getAuxiliar());
             sudoku.setPosiblesValores();
@@ -71,12 +71,14 @@ public class HorrifiedApplication {
                 //System.out.println("Fallos " + minimoFallos);
                 //sudokuSol.imprimirSudoku();
                 if (sudokuSol.fallosTotales()==0){
+                    System.out.println("durante la "+(k+2)+"ª iteracion");
                     sudokuSol.imprimirSudoku();
                     System.out.println("RESUELTO");
                     long fin = System.currentTimeMillis();
                     long tiempo = fin - inicio;
                     double segundos = tiempo / 1000.0;
                     System.out.println("Tiempo de ejecución: "+segundos+"s");
+                    solucionEncontradaAntes=true;
                     break;
                 }
                 if (!sudoku.isCargadoAuxiliar()){
@@ -87,7 +89,9 @@ public class HorrifiedApplication {
                     sudoku.compararAuxiliares();
                 }
             }
-
+            if (solucionEncontradaAntes){
+                break;
+            }
             System.out.println("resultado "+(k+2)+"ª iteracion");
             int vacios = sudoku.imprimirAuxiliar();
             if (vacios == 0 && sudoku.fallosTotales()==0){
