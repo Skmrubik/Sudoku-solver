@@ -68,15 +68,55 @@ public class Sudoku {
             }
         }
     }
-
-    public void imprimirAuxiliar(){
+    public void imprimirSudoku(){
         for (int i=0; i<9; i++){
             for (int j=0; j<9; j++){
-                System.out.print(auxiliar[i][j]+" ");
+
+                System.out.print(" "+sudoku[i][j].getValor()+" ");
+                if((j+1)%3==0) {
+                    System.out.print("|");
+                }
+            }
+            if((i+1)%3==0){
+                System.out.println("");
+                System.out.print("------------------------------");
             }
             System.out.println("");
         }
     }
+    public int imprimirAuxiliar(){
+        int vacios = 0;
+        for (int i=0; i<9; i++){
+            for (int j=0; j<9; j++){
+                System.out.print(" "+auxiliar[i][j]+" ");
+                if((j+1)%3==0) {
+                    System.out.print("|");
+                }
+                if (auxiliar[i][j]==' '){
+                    vacios++;
+                }
+            }
+            if((i+1)%3==0){
+                System.out.println("");
+                System.out.print("------------------------------");
+            }
+            System.out.println("");
+        }
+        return vacios;
+    }
+
+    public int getVaciosAuxiliar(){
+        int vacios = 0;
+        for (int i=0; i<9; i++){
+            for (int j=0; j<9; j++){
+                if (auxiliar[i][j]==' '){
+                    vacios++;
+                }
+            }
+        }
+        return vacios;
+    }
+
     public void copiarSudoku(Casilla sudokuCopia[][]){
         for(int i=0; i<9; i++){
             for(int j=0; j<9; j++){
@@ -117,22 +157,7 @@ public class Sudoku {
         }
     }
 
-    public void imprimirSudoku(){
-        for (int i=0; i<9; i++){
-            for (int j=0; j<9; j++){
 
-                System.out.print(" "+sudoku[i][j].getValor()+" ");
-                if((j+1)%3==0) {
-                    System.out.print("|");
-                }
-            }
-            if((i+1)%3==0){
-                System.out.println("");
-                System.out.print("------------------------------");
-            }
-            System.out.println("");
-        }
-    }
 
     public List<Short> getCasillasVacias() {
         return casillasVacias;
@@ -205,7 +230,7 @@ public class Sudoku {
                    if (posibles.size()>1){
                        int posicionPosible = r.nextInt(posibles.size());
                        sudoku[i][j].setValor(posibles.get(posicionPosible));
-                   } else {
+                   } else if (posibles.size()==1) {
                        sudoku[i][j].setValor(posibles.get(0));
                    }
 
@@ -406,7 +431,7 @@ public class Sudoku {
     }
 
     public void busquedaLocal() {
-        for (int i=0; i<10000; i++){
+        for (int i=0; i<1000; i++){
             cambiarValorCasilla();
         }
     }
