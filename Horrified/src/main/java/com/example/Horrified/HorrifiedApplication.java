@@ -11,7 +11,7 @@ import java.io.FileReader;
 public class HorrifiedApplication {
 
 	public static void main(String[] args) {
-        int iteracionesBL = 5000;
+        int iteracionesBL = 2000;
         int minimo = 1000;
         int numeroReplicas = 7;
         SpringApplication.run(HorrifiedApplication.class, args);
@@ -54,7 +54,7 @@ public class HorrifiedApplication {
         System.out.println("resultado 1ª iteracion");
         sudoku.imprimirAuxiliar();
 
-        for(int k=0; k< 20; k++){
+        for(int k=0; k< 50; k++){
             sudoku = new Sudoku(sudoku.getAuxiliar());
             sudoku.setPosiblesValores();
             for (int j=0; j<numeroReplicas; j++) {
