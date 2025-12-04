@@ -47,7 +47,7 @@ public class HorrifiedApplication {
         boolean vacios10 = false;
         long tiempoActual = System.currentTimeMillis()-inicio;
         double tiempoS = tiempoActual/ 1000.0;
-        System.out.println("SUDOKU trás 1ª iteración (tiempo: "+tiempoS+"s");
+        System.out.println("SUDOKU trás 1ª iteración (tiempo: "+tiempoS+"s)");
         int vacios = sudoku.imprimirAuxiliar();
         System.out.println("espacios rellenados: "+(vaciosSudokuInicial - vacios));
         if (vaciosSudokuInicial==vacios && numeroReplicas>2){
@@ -56,6 +56,7 @@ public class HorrifiedApplication {
         }
         boolean solucionEncontradaAntes = false;
         for(int k=0; k< 100; k++){
+            long inicioIteración = System.currentTimeMillis();
             sudoku = new Sudoku(sudoku.getAuxiliar());
             int vaciosInicio = sudoku.getNumVacios();
             sudoku.setPosiblesValores();
@@ -94,7 +95,7 @@ public class HorrifiedApplication {
             if (solucionEncontradaAntes){
                 break;
             }
-            tiempoActual = System.currentTimeMillis()-inicio;
+            tiempoActual = System.currentTimeMillis()-inicioIteración;
             tiempoS = tiempoActual/ 1000.0;
             System.out.println("SUDOKU trás "+(k+2)+"ª iteración (tiempo: "+tiempoS+"s)");
             int vaciosFinal = sudoku.imprimirAuxiliar();
