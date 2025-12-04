@@ -55,6 +55,7 @@ public class HorrifiedApplication {
             System.out.println("reducción del número de copias. Ahora arriesga más para evitar atranques");
         }
         boolean solucionEncontradaAntes = false;
+        int iteracionesSinAvanzar=0;
         for(int k=0; k< 49; k++){
             long inicioIteración = System.currentTimeMillis();
             sudoku = new Sudoku(sudoku.getAuxiliar());
@@ -101,9 +102,12 @@ public class HorrifiedApplication {
             int vaciosFinal = sudoku.imprimirAuxiliar();
             System.out.println("espacios rellenados: "+(vaciosInicio - vaciosFinal));
 
-            if (vaciosInicio==vaciosFinal && numeroReplicas>5){
+            if (vaciosInicio==vaciosFinal && numeroReplicas>3){
                 numeroReplicas-=1;
                 System.out.println("reducción del número de copias. Ahora arriesga más para evitar atranques");
+            }
+            if (vaciosInicio==vaciosFinal && numeroReplicas==3){
+                iteracionesSinAvanzar++;
             }
 
             if (vaciosFinal<40 && !vacios40){
@@ -122,15 +126,22 @@ public class HorrifiedApplication {
                 iterLocales=400;
                 vacios10=true;
             }
-            if (vacios == 0 && sudoku.fallosTotales()==0){
+            if (vaciosFinal == 0 && sudoku.fallosTotales()==0){
                 System.out.println("RESUELTO");
                 long fin = System.currentTimeMillis();
                 long tiempo = fin - inicio;
                 double segundos = tiempo / 1000.0;
                 System.out.println("Tiempo de ejecución: "+segundos+"s");
                 break;
-            } else if (vacios == 0 && sudoku.fallosTotales()!=0){
+            } else if (vaciosFinal == 0 && sudoku.fallosTotales()!=0){
                 System.out.println("NO RESUELTO");
+                long fin = System.currentTimeMillis();
+                long tiempo = fin - inicio;
+                double segundos = tiempo / 1000.0;
+                System.out.println("Tiempo de ejecución: "+segundos+"s");
+                break;
+            } else if(iteracionesSinAvanzar==3){
+                System.out.println("NO RESUELTO por no saber continuar");
                 long fin = System.currentTimeMillis();
                 long tiempo = fin - inicio;
                 double segundos = tiempo / 1000.0;

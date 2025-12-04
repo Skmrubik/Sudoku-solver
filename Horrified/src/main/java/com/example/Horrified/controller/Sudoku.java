@@ -248,10 +248,7 @@ public class Sudoku {
                    else if (posibles.size()==1) {
                        sudoku[i][j].setValor(posibles.get(0));
                    } else {
-                       int valor = r.nextInt(9);
-                       int valorSudoku = valor+1;
-                       char valorChar = (char) ('0'+valorSudoku);
-                       sudoku[i][j].setValor(valorChar);
+                       sudoku[i][j].setValor('5');
                    }
                 }
             }
