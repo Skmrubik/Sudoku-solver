@@ -14,7 +14,7 @@ public class HorrifiedApplication {
         int iteracionesBL = 2000;
         int minimo = 1000;
         int iterLocales = 1000;
-        int numeroReplicas = 12; //nivel medio(30+- numeros iniciales): 8 , nivel dificil(25+ casillas iniciales): 10
+        int numeroReplicas = 12;
         SpringApplication.run(HorrifiedApplication.class, args);
         long inicio = System.currentTimeMillis();
         Sudoku sudoku = new Sudoku("C:\\Users\\skmru\\Documents\\Sudoku\\sudoku1.txt");
@@ -52,10 +52,10 @@ public class HorrifiedApplication {
         System.out.println("espacios rellenados: "+(vaciosSudokuInicial - vacios));
         if (vaciosSudokuInicial==vacios && numeroReplicas>2){
             numeroReplicas-=2;
-            System.out.println("reducción del número de copias. Ahora arriesga más, pero se atranca menos");
+            System.out.println("reducción del número de copias. Ahora arriesga más para evitar atranques");
         }
         boolean solucionEncontradaAntes = false;
-        for(int k=0; k< 100; k++){
+        for(int k=0; k< 49; k++){
             long inicioIteración = System.currentTimeMillis();
             sudoku = new Sudoku(sudoku.getAuxiliar());
             int vaciosInicio = sudoku.getNumVacios();
@@ -103,7 +103,7 @@ public class HorrifiedApplication {
 
             if (vaciosInicio==vaciosFinal && numeroReplicas>5){
                 numeroReplicas-=1;
-                System.out.println("reducción del número de copias. Ahora arriesga más, pero se atranca menos");
+                System.out.println("reducción del número de copias. Ahora arriesga más para evitar atranques");
             }
 
             if (vaciosFinal<40 && !vacios40){
